@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+                             http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+  <modelVersion>4.0.0</modelVersion>
+
+  <groupId>com.lab14bis</groupId>
+  <artifactId>lab14bis</artifactId>
+  <version>1.0-SNAPSHOT</version>
+
+  <name>lab14bis</name>
+
+  <!-- ================== PROPERTIES ================== -->
+  <properties>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <!-- Si tu JDK es 8, cambiá 21 por 1.8 -->
+    <maven.compiler.source>21</maven.compiler.source>
+    <maven.compiler.target>21</maven.compiler.target>
+  </properties>
+
+  <!-- ================= DEPENDENCIES ================= -->
+  <dependencies>
+
+    <!-- JUnit 5 -->
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <version>5.10.0</version>
+      <scope>test</scope>
+    </dependency>
+
+    <!-- JUnit Platform Suite (PARTE 5) -->
+    <dependency>
+      <groupId>org.junit.platform</groupId>
+      <artifactId>junit-platform-suite</artifactId>
+      <version>1.10.5</version>
+      <scope>test</scope>
+    </dependency>
+
+  </dependencies>
+
+  <!-- =================== BUILD ====================== -->
+  <build>
+
+    <plugins>
+
+      <!-- Maven Compiler -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.11.0</version>
+        <configuration>
+          <source>${maven.compiler.source}</source>
+          <target>${maven.compiler.target}</target>
+        </configuration>
+      </plugin>
+
+      <!-- Maven Surefire (TAGS + JUnit 5) -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <version>3.2.5</version>
+        <configuration>
+          <!-- Ejemplo: solo corre tests smoke -->
+          <includeTags>smoke</includeTags>
+          <!-- Para excluir -->
+          <excludeTags>smoke</excludeTags>          
+        </configuration>
+      </plugin>
+
+    </plugins>
+
+  </build>
+
+</project>
+
